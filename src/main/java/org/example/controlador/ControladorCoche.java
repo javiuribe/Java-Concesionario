@@ -15,11 +15,8 @@ public class ControladorCoche {
     }
 
     public void guardarCoche(Coche coche) throws SQLException {
-        Optional<Coche> cocheExistente = cocheDao.findByMatricula(coche.getMatricula());
-        if (cocheExistente != null) {
-            throw new IllegalArgumentException("El coche con matrícula " + coche.getMatricula() + " ya existe.");
-        }
-        cocheDao.save(coche);
+        Coche cocheExistente = cocheDao.findByMatricula(coche.getMatricula()).orElseThrow(()->new IllegalArgumentException("El coche con matrícula " + coche.getMatricula() + " ya existe."));
+        cocheDao.save(cocheExistente);
     }
 
     public Coche buscarPorMatricula(String matricula) throws SQLException {

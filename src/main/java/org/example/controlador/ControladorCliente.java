@@ -20,7 +20,10 @@ public class ControladorCliente {
     }
 
     public Cliente buscarPorId(int id) throws SQLException {
-        return clienteDao.findById(id).orElseThrow();
+        return clienteDao.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No se encontró el cliente con el id:" + id
+                ));
     }
 
     public List<Cliente> buscarPorNombre(String nombre) {

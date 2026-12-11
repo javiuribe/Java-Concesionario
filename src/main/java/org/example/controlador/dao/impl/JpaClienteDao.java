@@ -59,7 +59,7 @@ public class JpaClienteDao implements ClienteDao {
     @Override
     public List<Cliente> findByModelo(String marca, String modelo) {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
-        String jpql = "SELECT cli FROM Cliente cli JOIN cli.coches co WHERE co.marca = :marca AND co.modelo = :modelo";
+        String jpql = "SELECT cli FROM Cliente cli JOIN FETCH cli.coches co WHERE co.marca = :marca AND co.modelo = :modelo";
         List<Cliente> clientes = entityManager.createQuery(jpql, Cliente.class)
                 .setParameter("marca", marca)
                 .setParameter("modelo", modelo)

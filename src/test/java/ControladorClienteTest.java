@@ -16,6 +16,7 @@ public class ControladorClienteTest {
 
     @BeforeEach
     void setUp() throws SQLException {
+
         controladorCliente = new ControladorCliente();
     }
 

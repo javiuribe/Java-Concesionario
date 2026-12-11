@@ -89,6 +89,20 @@ public class Cliente {
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Cliente cliente)) return false;
+
+        return id == cliente.id &&
+                Objects.equals(dni, cliente.dni);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, dni);
+    }
+
+    @Override
     public String toString() {
         return "Cliente{" +
                 "id=" + id +
@@ -96,19 +110,6 @@ public class Cliente {
                 ", nombre='" + nombre + '\'' +
                 ", apellidos='" + apellidos + '\'' +
                 ", telefono='" + telefono + '\'' +
-                ", coches=" + coches +
                 '}';
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Cliente cliente)) return false;
-        return id == cliente.id && Objects.equals(dni, cliente.dni) && Objects.equals(nombre, cliente.nombre) && Objects.equals(apellidos, cliente.apellidos) && Objects.equals(telefono, cliente.telefono) && coches.size() == cliente.coches.size();
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, dni, nombre, apellidos, telefono, coches);
     }
 }
