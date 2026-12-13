@@ -15,7 +15,7 @@ public class Coche {
     private String modelo;
     @Temporal(TemporalType.DATE)
     private Date fecha;
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH})
     private Cliente propietario;
 
 

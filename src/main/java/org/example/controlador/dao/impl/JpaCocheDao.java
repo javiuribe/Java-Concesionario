@@ -61,16 +61,24 @@ public class JpaCocheDao implements CocheDao {
     @Override
     public Optional<Coche> findByMatricula(String matricula) {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
-        Coche coche = entityManager.createQuery(
-                        "SELECT c FROM Coche c WHERE c.matricula = :matricula", Coche.class)
-                .setParameter("matricula", matricula)
-                .getSingleResult();
-        if (coche != null && coche.getPropietario() != null) {
-            Hibernate.initialize(coche.getPropietario().getCoches());
-        }
-        return Optional.ofNullable(coche);
-    }
 
+        try {
+            List<Coche> resultados = entityManager.createQuery(
+                            """
+                            SELECT DISTINCT c
+                            FROM Coche c
+                            LEFT JOIN FETCH c.propietario p
+                            LEFT JOIN FETCH p.coches
+                            WHERE c.matricula = :matricula
+                            """, Coche.class)
+                    .setParameter("matricula", matricula)
+                    .getResultList();
+            return resultados.stream().findFirst();
+
+        } finally {
+            entityManager.close();
+        }
+    }
     @Override
     public void update(Coche coche) {
         EntityManager entityManager = entityManagerFactory.createEntityManager();

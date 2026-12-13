@@ -5,22 +5,30 @@ import org.example.controlador.dao.impl.JpaCocheDao;
 import org.example.modelo.Coche;
 
 import java.sql.SQLException;
-import java.util.Optional;
 
 public class ControladorCoche {
-    private CocheDao cocheDao;
+
+    private final CocheDao cocheDao;
 
     public ControladorCoche() {
         this.cocheDao = new JpaCocheDao();
     }
 
     public void guardarCoche(Coche coche) throws SQLException {
-        Coche cocheExistente = cocheDao.findByMatricula(coche.getMatricula()).orElseThrow(()->new IllegalArgumentException("El coche con matrícula " + coche.getMatricula() + " ya existe."));
-        cocheDao.save(cocheExistente);
+        if (cocheDao.findByMatricula(coche.getMatricula()).isPresent()) {
+            throw new IllegalArgumentException(
+                    "El coche con matrícula " + coche.getMatricula() + " ya existe."
+            );
+        }
+
+        cocheDao.save(coche);
     }
 
     public Coche buscarPorMatricula(String matricula) throws SQLException {
-        return cocheDao.findByMatricula(matricula).get();
+        return cocheDao.findByMatricula(matricula)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No existe ningún coche con matrícula " + matricula + "."
+                ));
     }
 
     public void actualizarCoche(Coche coche) throws SQLException {
@@ -28,7 +36,12 @@ public class ControladorCoche {
     }
 
     public void eliminarCoche(Coche coche) throws SQLException {
+        if (cocheDao.findByMatricula(coche.getMatricula()).isEmpty()) {
+            throw new IllegalArgumentException(
+                    "No existe ningún coche con matrícula " + coche.getMatricula() + "."
+            );
+        }
+
         cocheDao.delete(coche);
     }
-
 }
