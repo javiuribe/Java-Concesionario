@@ -28,14 +28,10 @@ public class JpaCocheDao implements CocheDao {
         try {
             transaction.begin();
 
-            if (coche.getPropietario() != null) {
-                coche.setPropietario(entityManager.merge(coche.getPropietario()));
-            }
+            Coche cocheManaged = entityManager.merge(coche);
 
-            entityManager.persist(coche);
             transaction.commit();
-
-            return coche;
+            return cocheManaged;
 
         } catch (RuntimeException e) {
             if (transaction.isActive()) {

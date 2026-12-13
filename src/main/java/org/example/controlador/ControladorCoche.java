@@ -16,14 +16,14 @@ public class ControladorCoche {
         this.cocheDao = new JpaCocheDao();
     }
 
-    public void guardarCoche(Coche coche) throws SQLException {
+    public Coche guardarCoche(Coche coche) throws SQLException {
         if (cocheDao.findByMatricula(coche.getMatricula()).isPresent()) {
             throw new IllegalArgumentException(
                     "El coche con matrícula " + coche.getMatricula() + " ya existe."
             );
         }
 
-        cocheDao.save(coche);
+        return cocheDao.save(coche);
     }
 
     public Coche buscarPorMatricula(String matricula) throws SQLException {

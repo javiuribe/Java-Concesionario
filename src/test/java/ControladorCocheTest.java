@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.sql.SQLException;
 import java.util.Date;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,12 +27,31 @@ class ControladorCocheTest {
         String nombre = "Juan";
         String apellido = "Pérez";
         String telefono = "123456789";
+
         Cliente cliente = new Cliente(dni, nombre, apellido, telefono);
+
         Coche coche1 = new Coche("1123HAR", "Ford", "Fiesta", new Date(), cliente);
-        controladorCoche.guardarCoche(coche1);
-        //El propietario hay que sacarlo de coche1 para que esté persistido y tenga id
-        Coche coche2 = new Coche("999HAR", "Opel", "Corsa", new Date(), coche1.getPropietario());
-        controladorCoche.guardarCoche(coche2);
+        coche1 = controladorCoche.guardarCoche(coche1);
+
+        Coche coche2 = new Coche(
+                "999HAR", "Opel", "Corsa", new Date(), coche1.getPropietario()
+        );
+        coche2 = controladorCoche.guardarCoche(coche2);
+
+        // Comprobar que ambos coches se han guardado.
+        assertTrue(coche1.getId() > 0);
+        assertTrue(coche2.getId() > 0);
+
+        // Comprobar que tienen el mismo propietario.
+        assertEquals(
+                coche1.getPropietario().getId(),
+                coche2.getPropietario().getId()
+        );
+
+        // Comprobar que ambos aparecen asociados al cliente.
+        List<Coche> coches = controladorCoche.buscarPorPropietario(coche1.getPropietario());
+
+        assertEquals(2, coches.size());
     }
 
     @Test
