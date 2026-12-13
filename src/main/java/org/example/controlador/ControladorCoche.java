@@ -2,9 +2,11 @@ package org.example.controlador;
 
 import org.example.controlador.dao.CocheDao;
 import org.example.controlador.dao.impl.JpaCocheDao;
+import org.example.modelo.Cliente;
 import org.example.modelo.Coche;
 
 import java.sql.SQLException;
+import java.util.List;
 
 public class ControladorCoche {
 
@@ -43,5 +45,9 @@ public class ControladorCoche {
         }
 
         cocheDao.delete(coche);
+    }
+
+    public List<Coche> buscarPorPropietario(Cliente propietario) throws SQLException {
+        return cocheDao.findByPropietario(propietario);
     }
 }

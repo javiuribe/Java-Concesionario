@@ -15,8 +15,8 @@ public class ControladorCliente {
         this.clienteDao = new JpaClienteDao();
     }
 
-    public void registrarCliente(Cliente cliente) throws SQLException {
-        clienteDao.save(cliente);
+    public Cliente registrarCliente(Cliente cliente) throws SQLException {
+        return clienteDao.save(cliente);
     }
 
     public Cliente buscarPorId(int id) throws SQLException {

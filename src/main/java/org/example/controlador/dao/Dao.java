@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface Dao<T> {
 
-    void save(T entity) throws SQLException;
+    T save(T entity) throws SQLException;
 
     Optional<T> findById(int id) throws SQLException;
 

@@ -1,5 +1,6 @@
 package org.example.controlador.dao;
 
+import org.example.modelo.Cliente;
 import org.example.modelo.Coche;
 
 import java.sql.SQLException;
@@ -10,5 +11,5 @@ public interface CocheDao extends Dao<Coche> {
 
     Optional<Coche> findByMatricula(String matricula) throws SQLException;
 
-    List<Coche> findByPropietario(String dniPropietario) throws SQLException;
+    List<Coche> findByPropietario(Cliente cliente) throws SQLException;
 }

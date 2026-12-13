@@ -21,15 +21,30 @@ public class JpaCocheDao implements CocheDao {
     }
 
     @Override
-    public void save(Coche coche) {
+    public Coche save(Coche coche) {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
-        entityManager.getTransaction().begin();
-        if (coche.getPropietario() != null) {
-            coche.setPropietario(entityManager.merge(coche.getPropietario()));
+        var transaction = entityManager.getTransaction();
+
+        try {
+            transaction.begin();
+
+            if (coche.getPropietario() != null) {
+                coche.setPropietario(entityManager.merge(coche.getPropietario()));
+            }
+
+            entityManager.persist(coche);
+            transaction.commit();
+
+            return coche;
+
+        } catch (RuntimeException e) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw e;
+        } finally {
+            entityManager.close();
         }
-        entityManager.persist(coche);
-        entityManager.getTransaction().commit();
-        entityManager.close();
     }
 
     @Override
@@ -104,13 +119,16 @@ public class JpaCocheDao implements CocheDao {
 
 
     @Override
-    public List<Coche> findByPropietario(String dniPropietario) {
+    public List<Coche> findByPropietario(Cliente cliente) {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
-        List<Coche> coches = entityManager.createQuery(
-                        "SELECT c FROM Coche c WHERE c.propietario.dni = :dniPropietario", Coche.class)
-                .setParameter("dniPropietario", dniPropietario)
-                .getResultList();
-        entityManager.close();
-        return coches;
+        try {
+            return entityManager.createQuery(
+                            "SELECT c FROM Coche c WHERE c.propietario.id = :idCliente",
+                            Coche.class)
+                    .setParameter("idCliente", cliente.getId())
+                    .getResultList();
+        } finally {
+            entityManager.close();
+        }
     }
 }
